@@ -1,6 +1,6 @@
 
 from rest_framework import serializers
-from .models import CustomUser
+from accounts.models import CustomUser
 
 
 class RegisterSerializer(serializers.ModelSerializer):
