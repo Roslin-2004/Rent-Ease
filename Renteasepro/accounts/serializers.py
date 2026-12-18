@@ -3,6 +3,7 @@ from rest_framework import serializers
 from accounts.models import CustomUser
 
 
+
 class RegisterSerializer(serializers.ModelSerializer):
 
     password = serializers.CharField(write_only=True)
@@ -20,6 +21,16 @@ class RegisterSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', ]
 
+    def validate_role(self, value):
+        allowed_roles = ['resident', 'nonresident']
+
+        if value not in allowed_roles:
+            raise serializers.ValidationError(
+                "You are not allowed to register with this role."
+            )
+
+        return value
+
     def create(self, validated_data):
 
         user = CustomUser.objects.create_user(
@@ -33,6 +44,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         )
 
         return user
+
 
 
 class LoginSerializer(serializers.Serializer):
