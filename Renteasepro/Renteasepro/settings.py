@@ -41,7 +41,6 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'accounts','properties',
     'rooms',
-    'superadmin',
 ]
 
 AUTH_USER_MODEL="accounts.CustomUser"

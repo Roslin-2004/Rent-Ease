@@ -29,9 +29,6 @@ urlpatterns = [
 
     # Rooms APIs
     path('api/admin/', include('rooms.urls')),
-
-    # Super Admin APIs
-    path('api/superadmin/', include('superadmin.urls')),
 ]
 
 

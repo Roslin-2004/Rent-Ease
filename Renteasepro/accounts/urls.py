@@ -21,7 +21,13 @@ from accounts.views import (
     LoginAPIView,
     ProfileAPIView,
     ChangePasswordAPIView,
-    LogoutAPIView
+    LogoutAPIView,
+    AdminAccountListCreateAPIView,
+    AdminAccountDetailAPIView,
+    AdminAssignPropertiesAPIView,
+    AdminResetPasswordAPIView,
+    AdminDeactivateAPIView,
+    AdminActivateAPIView,
 )
 
 urlpatterns = [
@@ -35,4 +41,12 @@ urlpatterns = [
     path('change-password/', ChangePasswordAPIView.as_view()),
 
     path('logout/', LogoutAPIView.as_view()),
+
+    # Super Admin - Property & Rental Admin Account Management (B.3 & B.4)
+    path('superadmin/admins/', AdminAccountListCreateAPIView.as_view(), name='superadmin-admin-list-create'),
+    path('superadmin/admins/<int:admin_id>/', AdminAccountDetailAPIView.as_view(), name='superadmin-admin-detail'),
+    path('superadmin/admins/<int:admin_id>/properties/', AdminAssignPropertiesAPIView.as_view(), name='superadmin-admin-properties'),
+    path('superadmin/admins/<int:admin_id>/reset-password/', AdminResetPasswordAPIView.as_view(), name='superadmin-admin-reset-password'),
+    path('superadmin/admins/<int:admin_id>/deactivate/', AdminDeactivateAPIView.as_view(), name='superadmin-admin-deactivate'),
+    path('superadmin/admins/<int:admin_id>/activate/', AdminActivateAPIView.as_view(), name='superadmin-admin-activate'),
 ]
