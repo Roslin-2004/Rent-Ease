@@ -29,6 +29,13 @@ urlpatterns = [
 
     # Rooms APIs
     path('api/admin/', include('rooms.urls')),
+
+    #Facilities APIs
+    path('api/admin/', include('facilities.urls')),
+
+    #Tenants APIs
+    path('api/admin/',include('tenants.urls'))
+
 ]
 
 

@@ -20,35 +20,21 @@ class Room(models.Model):
         ('maintenance', 'Maintenance'),
     ]
 
-    property = models.ForeignKey(
-        Property,
-        on_delete=models.CASCADE,
-        related_name='rooms'
-    )
+    property = models.ForeignKey(Property,on_delete=models.CASCADE,related_name='rooms')
 
     room_number = models.CharField(max_length=20)
 
-    room_type = models.CharField(
-        max_length=20,
-        choices=ROOM_TYPE_CHOICES
-    )
+    room_type = models.CharField(max_length=20, choices=ROOM_TYPE_CHOICES)
 
     floor_number = models.PositiveIntegerField()
 
-    rent_amount = models.DecimalField(
-        max_digits=10,
-        decimal_places=2
-    )
+    rent_amount = models.DecimalField(max_digits=10, decimal_places=2)
 
     capacity = models.PositiveIntegerField()
 
     available_beds = models.PositiveIntegerField()
 
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='available'
-    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='available')
 
     description = models.TextField(blank=True)
 

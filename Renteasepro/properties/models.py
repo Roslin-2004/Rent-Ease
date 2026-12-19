@@ -19,18 +19,11 @@ class Property(models.Model):
         ('inactive', 'Inactive'),
     ]
 
-    property_admin = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name='properties'
-    )
+    property_admin = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='properties')
 
     name = models.CharField(max_length=150)
 
-    property_type = models.CharField(
-        max_length=20,
-        choices=PROPERTY_TYPE_CHOICES
-    )
+    property_type = models.CharField(max_length=20,choices=PROPERTY_TYPE_CHOICES)
 
     address_line = models.CharField(max_length=255)
 
@@ -44,11 +37,7 @@ class Property(models.Model):
 
     description = models.TextField(blank=True)
 
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='active'
-    )
+    status = models.CharField(max_length=20,choices=STATUS_CHOICES,default='active')
 
     created_at = models.DateTimeField(auto_now_add=True)
 

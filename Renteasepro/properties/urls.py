@@ -23,18 +23,8 @@ from properties.views import (
 
 urlpatterns = [
 
-    path(
-        'properties/',
-        PropertyListCreateAPIView.as_view(),
-        name='property-list-create'
-    ),
-
-    path(
-        'properties/<int:property_id>/',
-        PropertyDetailAPIView.as_view(),
-        name='property-detail'
-    ),
-
+    path('properties/',PropertyListCreateAPIView.as_view(),name='property-list-create'),
+    path('properties/<int:property_id>/',PropertyDetailAPIView.as_view(),name='property-detail'),
 ]
 
 

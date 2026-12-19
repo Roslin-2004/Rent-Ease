@@ -4,9 +4,7 @@ from accounts.models import CustomUser
 
 
 class RegisterSerializer(serializers.ModelSerializer):
-
     password = serializers.CharField(write_only=True)
-
     class Meta:
         model = CustomUser
         fields = [
@@ -21,7 +19,6 @@ class RegisterSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', ]
 
     def create(self, validated_data):
-
         user = CustomUser.objects.create_user(
             username=validated_data['username'],
             first_name=validated_data['first_name'],
@@ -31,18 +28,15 @@ class RegisterSerializer(serializers.ModelSerializer):
             phone=validated_data['phone'],
             role=validated_data['role']
         )
-
         return user
 
 
 class LoginSerializer(serializers.Serializer):
-
     username = serializers.CharField()
     password = serializers.CharField(write_only=True)
 
 
 class ProfileSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = CustomUser
         fields = [
@@ -54,14 +48,10 @@ class ProfileSerializer(serializers.ModelSerializer):
             'phone',
             'role'
         ]
-
         read_only_fields = ['id', 'username', 'email', 'role']
 
 
 class ChangePasswordSerializer(serializers.Serializer):
-
     old_password = serializers.CharField(write_only=True)
-    new_password = serializers.CharField(
-        write_only=True,
-        min_length=8
+    new_password = serializers.CharField(write_only=True, min_length=8
     )

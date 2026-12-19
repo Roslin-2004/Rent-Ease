@@ -15,10 +15,7 @@ class CustomUser(AbstractUser):
         ('nonresident', 'Non Resident'),
     ]
 
-    role = models.CharField(
-        max_length=20,
-        choices=ROLE_CHOICES
-    )
+    role = models.CharField(max_length=20,choices=ROLE_CHOICES)
 
     phone = models.CharField(max_length=15)
 
